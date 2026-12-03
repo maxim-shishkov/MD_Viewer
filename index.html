@@ -1,0 +1,56 @@
+<!doctype html>
+<html>
+<head>
+  <meta charset="utf-8">
+  <meta http-equiv="Content-Security-Policy"
+        content="default-src 'self'; script-src 'self'; style-src 'self' 'unsafe-inline'; img-src 'self' file: data: https: http:">
+  <title>MD Viewer</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <div id="drag"></div>
+
+  <main id="content">
+    <article id="md"></article>
+  </main>
+
+  <aside id="panel" class="open">
+    <div class="inner">
+      <section id="settings">
+        <h3>Настройки</h3>
+
+        <label>Шрифт
+          <select id="font"></select>
+        </label>
+
+        <label class="row">Размер: <span id="sizeVal"></span><br>
+          <input id="size" type="range" min="10" max="34" step="1">
+        </label>
+
+        <label class="row">Фон: <span id="opVal"></span><br>
+          <input id="opacity" type="range" min="0" max="100" step="1">
+        </label>
+
+        <label class="row">Текст: <span id="txVal"></span><br>
+          <input id="textOpacity" type="range" min="0" max="100" step="1">
+        </label>
+
+        <label class="row">
+          <input id="blur" type="checkbox"> Размытие фона
+        </label>
+
+        <label class="row">
+          <input id="top" type="checkbox"> Поверх всех окон
+        </label>
+
+        <button id="folderBtn" type="button">Выбрать папку…</button>
+      </section>
+
+      <nav id="files"></nav>
+    </div>
+  </aside>
+
+  <script src="node_modules/marked/lib/marked.umd.js"></script>
+  <script src="renderer.js"></script>
+</body>
+</html>

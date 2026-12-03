@@ -1,0 +1,125 @@
+:root {
+  --font: -apple-system, "Helvetica Neue", sans-serif;
+  --size: 16px;
+  --alpha: 0.75;
+  --text-alpha: 1;
+  --fg: #1d1d1f;
+  --bg: 255, 255, 255;
+  --panel: 250, 250, 252;
+  --line: rgba(128, 128, 128, .3);
+  --code: rgba(128, 128, 128, .18);
+  --link: #0a64d6;
+  --sel: rgba(10, 100, 214, .28);
+  color-scheme: light dark;
+}
+@media (prefers-color-scheme: dark) {
+  :root {
+    --fg: #ececee;
+    --bg: 30, 30, 32;
+    --panel: 40, 40, 44;
+    --link: #6aa9ff;
+    --sel: rgba(90, 150, 255, .35);
+  }
+}
+
+* { box-sizing: border-box; }
+html, body { height: 100%; margin: 0; overflow: hidden; background: transparent; }
+body {
+  color: var(--fg);
+  font-family: var(--font);
+  font-size: var(--size);
+  line-height: 1.55;
+  -webkit-font-smoothing: antialiased;
+  user-select: text;
+}
+
+/* Полупрозрачный фон — только он, текст остаётся непрозрачным */
+#content {
+  position: absolute; inset: 0;
+  overflow-y: auto;
+  padding: 40px 20px 32px 20px;
+  background: rgba(var(--bg), var(--alpha));
+}
+#content::-webkit-scrollbar { width: 8px; }
+#content::-webkit-scrollbar-thumb { background: rgba(128,128,128,.4); border-radius: 4px; }
+
+/* Зона для перетаскивания окна */
+#drag { position: fixed; top: 0; left: 0; right: 0; height: 28px; -webkit-app-region: drag; z-index: 5; }
+
+/* ---------- Markdown ---------- */
+#md h1, #md h2, #md h3, #md h4, #md h5, #md h6 { line-height: 1.25; margin: 1.3em 0 .5em; }
+#md { opacity: var(--text-alpha); }
+#md > :first-child { margin-top: 0; }
+#md h1 { font-size: 1.7em; } #md h2 { font-size: 1.4em; } #md h3 { font-size: 1.2em; }
+#md h1, #md h2 { border-bottom: 1px solid var(--line); padding-bottom: .2em; }
+#md p, #md ul, #md ol, #md table, #md pre, #md blockquote { margin: .7em 0; }
+#md ul, #md ol { padding-left: 1.5em; }
+#md li { margin: .2em 0; }
+#md li > input[type=checkbox] { margin-right: .4em; }
+#md a { color: var(--link); text-decoration: none; }
+#md a:hover { text-decoration: underline; }
+#md code { font-family: ui-monospace, Menlo, monospace; font-size: .88em; background: var(--code); padding: .12em .35em; border-radius: 4px; }
+#md pre { background: var(--code); padding: 10px 12px; border-radius: 8px; overflow-x: auto; }
+#md pre code { background: none; padding: 0; }
+#md blockquote { border-left: 3px solid var(--line); margin-left: 0; padding: 0 0 0 12px; opacity: .85; }
+#md table { border-collapse: collapse; width: 100%; font-size: .95em; display: block; overflow-x: auto; }
+#md th, #md td { border: 1px solid var(--line); padding: 4px 8px; text-align: left; }
+#md th { background: var(--code); }
+#md img { max-width: 100%; border-radius: 6px; }
+#md hr { border: 0; border-top: 1px solid var(--line); margin: 1.4em 0; }
+#md .hint { opacity: .6; }
+
+/* ---------- Правая выезжающая панель ---------- */
+#panel {
+  position: fixed; top: 0; right: 0; bottom: 0;
+  width: 22px;
+  overflow: hidden;
+  z-index: 10;
+  transition: width .18s ease;
+  font-family: -apple-system, "Helvetica Neue", sans-serif;
+  font-size: 13px;
+  line-height: 1.4;
+}
+#panel::before {              /* «ручка» */
+  content: ""; position: absolute; right: 6px; top: 50%;
+  width: 5px; height: 72px; margin-top: -36px; border-radius: 3px;
+  background: var(--fg); opacity: .45; transition: opacity .1s;
+}
+#panel.open {
+  width: 260px;
+  background: rgba(var(--panel), .88);
+  backdrop-filter: blur(24px);
+  border-left: 1px solid var(--line);
+}
+#panel.open::before { opacity: 0; }
+
+#panel .inner {
+  width: 260px; height: 100%;
+  display: flex; flex-direction: column;
+  padding-top: 4px;
+  opacity: 0; pointer-events: none;
+  transition: opacity .15s;
+}
+#panel.open .inner { opacity: 1; pointer-events: auto; }
+
+#settings { padding: 4px 14px 12px; border-bottom: 1px solid var(--line); display: flex; flex-direction: column; gap: 8px; }
+#settings h3 { margin: 0 0 2px; font-size: 14px; }
+#settings label { display: flex; flex-direction: column; gap: 1px; color: inherit; }
+#settings label.row { flex-direction: row; align-items: center; gap: 3px; }
+#settings select, #settings button {
+  width: 100%; font: inherit; color: inherit;
+  padding: 4px 6px; border-radius: 6px;
+  border: 1px solid var(--line); background: rgba(128,128,128,.15);
+}
+#settings button { cursor: pointer; text-align: left; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+#settings button:hover { background: rgba(128,128,128,.28); }
+#settings input[type=range] { width: 100%; }
+
+#files { flex: 1; overflow-y: auto; padding: 8px; }
+#files .file {
+  padding: 5px 8px; border-radius: 6px; cursor: default;
+  white-space: nowrap; overflow: hidden; text-overflow: ellipsis;
+}
+#files .file:hover { background: rgba(128,128,128,.18); }
+#files .file.active { background: var(--sel); }
+#files .empty { opacity: .6; padding: 8px; }
